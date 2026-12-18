@@ -4,6 +4,8 @@ import com.radhika.clinic.domain.Appointment;
 import com.radhika.clinic.domain.AppointmentStatus;
 import java.time.Instant;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -31,7 +33,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
         join fetch a.customer join fetch a.staff join fetch a.service
         where a.customer.id = :customerId order by a.startTime desc
         """)
-    List<Appointment> findByCustomer(@Param("customerId") Long customerId);
+    Page<Appointment> findByCustomer(@Param("customerId") Long customerId, Pageable pageable);
 
     @Query("""
         select a from Appointment a

@@ -1,0 +1,9 @@
+{
+  "timestamp": "%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}",
+  "level": "%level",
+  "thread": "%thread",
+  "logger": "%logger{36}",
+  "message": "%message",
+  "mdc": "%mdc",
+  "exception": "%ex{full}"
+}

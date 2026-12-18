@@ -12,7 +12,8 @@ import com.radhika.clinic.exception.ConflictException;
 import com.radhika.clinic.exception.NotFoundException;
 import com.radhika.clinic.repository.UserRepository;
 import com.radhika.clinic.repository.WorkingHoursRepository;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,8 +47,8 @@ public class StaffService {
     }
 
     @Transactional(readOnly = true)
-    public List<StaffResponse> list() {
-        return userRepository.findByRole(Role.STAFF).stream().map(StaffService::toResponse).toList();
+    public Page<StaffResponse> list(Pageable pageable) {
+        return userRepository.findByRole(Role.STAFF, pageable).map(StaffService::toResponse);
     }
 
     /** Replaces the staff member's whole weekly schedule. */

@@ -9,13 +9,16 @@ import jakarta.validation.Valid;
 import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/v1")
 public class AppointmentController {
 
     private final AppointmentService appointmentService;
@@ -40,8 +43,9 @@ public class AppointmentController {
     }
 
     @GetMapping("/appointments/my")
-    public List<AppointmentResponse> mine(Principal principal) {
-        return appointmentService.myAppointments(principal.getName());
+    public Page<AppointmentResponse> mine(Principal principal,
+                                          @PageableDefault(size = 20, sort = "startTime,desc") Pageable pageable) {
+        return appointmentService.myAppointments(principal.getName(), pageable);
     }
 
     @PatchMapping("/appointments/{id}/cancel")

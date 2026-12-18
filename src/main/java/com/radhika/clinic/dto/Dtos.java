@@ -62,4 +62,10 @@ public final class Dtos {
         String status, Instant issuedAt, Instant paidAt) { }
 
     public record DailyReport(LocalDate date, long paidInvoices, BigDecimal revenue) { }
+
+    // ----- payments -----
+    public record PaymentIntentRequest(Long appointmentId) { }
+
+    public record PaymentIntentResponse(String paymentIntentId, String clientSecret,
+                                        BigDecimal amount, String status) { }
 }

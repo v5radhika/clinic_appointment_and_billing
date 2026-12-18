@@ -22,7 +22,10 @@ class JwtServiceTest {
     void tamperedTokenIsRejected() {
         JwtService jwt = new JwtService(SECRET, 60);
         String token = jwt.generateToken("a@b.com", "CUSTOMER");
-        assertThrows(JwtException.class, () -> jwt.extractEmail(token + "x"));
+        // Tamper with a character in the middle of the token (signature area)
+        char[] chars = token.toCharArray();
+        chars[token.length() / 2] = chars[token.length() / 2] == 'A' ? 'B' : 'A';
+        assertThrows(JwtException.class, () -> jwt.extractEmail(new String(chars)));
     }
 
     @Test

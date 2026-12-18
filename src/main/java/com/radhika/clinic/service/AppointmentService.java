@@ -15,7 +15,8 @@ import com.radhika.clinic.repository.ServiceOfferingRepository;
 import com.radhika.clinic.repository.UserRepository;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -83,10 +84,10 @@ public class AppointmentService {
     }
 
     @Transactional(readOnly = true)
-    public List<AppointmentResponse> myAppointments(String email) {
+    public Page<AppointmentResponse> myAppointments(String email, Pageable pageable) {
         User user = userRepository.findByEmail(email).orElseThrow();
-        return appointmentRepository.findByCustomer(user.getId()).stream()
-            .map(AppointmentService::toResponse).toList();
+        return appointmentRepository.findByCustomer(user.getId(), pageable)
+            .map(AppointmentService::toResponse);
     }
 
     @Transactional

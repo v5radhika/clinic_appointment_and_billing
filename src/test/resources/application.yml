@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/clinic_test}
+    username: ${DB_USER:clinic}
+    password: ${DB_PASSWORD:clinic}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+jwt:
+  secret: test-secret-key-that-is-at-least-32-characters-long
+  expiration-minutes: 60
+
+clinic:
+  timezone: Asia/Kolkata
+  tax-rate: 0.18
+
+admin:
+  email: admin@clinic.local
+  password: Admin@12345
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

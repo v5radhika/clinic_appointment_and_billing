@@ -4,7 +4,8 @@ import com.radhika.clinic.domain.ServiceOffering;
 import com.radhika.clinic.dto.Dtos.ServiceRequest;
 import com.radhika.clinic.dto.Dtos.ServiceResponse;
 import com.radhika.clinic.repository.ServiceOfferingRepository;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,8 +19,8 @@ public class CatalogService {
     }
 
     @Transactional(readOnly = true)
-    public List<ServiceResponse> listActive() {
-        return repository.findByActiveTrue().stream().map(CatalogService::toResponse).toList();
+    public Page<ServiceResponse> listActive(Pageable pageable) {
+        return repository.findByActiveTrue(pageable).map(CatalogService::toResponse);
     }
 
     @Transactional
