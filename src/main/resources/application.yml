@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: clinic-appointment-billing
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/clinic}
+    username: ${DB_USER:clinic}
+    password: ${DB_PASSWORD:clinic}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+jwt:
+  secret: ${JWT_SECRET:change-this-secret-in-production-use-at-least-32-characters}
+  expiration-minutes: 60
+
+clinic:
+  timezone: Asia/Kolkata
+  tax-rate: 0.18
+
+admin:
+  email: ${ADMIN_EMAIL:admin@clinic.local}
+  password: ${ADMIN_PASSWORD:Admin@12345}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
